@@ -1,0 +1,53 @@
+name: Build Alveare static export
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "alveare-app/**"
+      - ".github/workflows/alveare-build.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: alveare-app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: alveare-app
+        run: npm ci
+
+      - name: Unit tests
+        working-directory: alveare-app
+        run: npm test
+
+      - name: Build static export
+        working-directory: alveare-app
+        run: npm run build
+
+      - name: Sync export into /alveare
+        run: |
+          rm -rf alveare
+          cp -r alveare-app/out alveare
+
+      - name: Commit updated static site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add alveare
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica all'export statico."
+          else
+            git commit -m "chore: rebuild Alveare static export"
+            git push
+          fi

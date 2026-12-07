@@ -1,0 +1,19 @@
+{
+  "name": "Alveare — Mappare i bisogni, non le persone",
+  "short_name": "Alveare",
+  "description": "Progetto Alveare: adozioni di quartiere e pasti in rete a Torino. MVP con dati inventati.",
+  "start_url": "/alveare/",
+  "scope": "/alveare/",
+  "display": "standalone",
+  "background_color": "#FFFAF0",
+  "theme_color": "#F4B400",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "/alveare/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

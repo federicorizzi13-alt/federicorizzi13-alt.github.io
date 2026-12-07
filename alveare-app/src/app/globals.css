@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --color-honey: #f4b400;
+  --color-honey-light: #ffd966;
+  --color-honey-dark: #c98f00;
+  --color-ink: #221b10;
+  --color-warmgray: #6d6252;
+  --color-teal: #0b7a75;
+  --color-paper: #fffaf0;
+  --color-card: #ffffff;
+  --color-line: #ead9ad;
+}
+
+@theme inline {
+  --color-honey: var(--color-honey);
+  --color-honey-light: var(--color-honey-light);
+  --color-honey-dark: var(--color-honey-dark);
+  --color-ink: var(--color-ink);
+  --color-warmgray: var(--color-warmgray);
+  --color-teal: var(--color-teal);
+  --color-paper: var(--color-paper);
+  --color-card: var(--color-card);
+  --color-line: var(--color-line);
+  --font-display: var(--font-outfit), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-rounded, system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-outfit), ui-rounded, system-ui, sans-serif;
+}
+
+/* Motivo a nido d'ape, leggero, usato come sfondo decorativo (sezione 8). */
+.honeycomb-bg {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--color-honey) 18%, transparent) 1.5px,
+      transparent 1.6px
+    ),
+    linear-gradient(
+      30deg,
+      color-mix(in srgb, var(--color-honey) 6%, transparent) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      color-mix(in srgb, var(--color-honey) 6%, transparent) 75.5%
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--color-honey) 6%, transparent) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      color-mix(in srgb, var(--color-honey) 6%, transparent) 75.5%
+    );
+  background-size: 28px 28px, 56px 98px, 56px 98px;
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
