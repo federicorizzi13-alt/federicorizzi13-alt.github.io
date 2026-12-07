@@ -1,5 +1,5 @@
-:HL["/alveare/_next/static/chunks/0ndezjrqrgq4b.css","style"]
+:HL["/alveare/_next/static/chunks/21dp1rku-x0h1.css","style"]
 :HL["/alveare/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"7O36gChPJZt8Q2YLOxQex","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"o0xn2jR25fY_MGAlnTXjZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

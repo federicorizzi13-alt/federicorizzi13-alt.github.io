@@ -19,7 +19,7 @@ export function RoleSwitcher() {
       <span className="hidden sm:inline">Modalità demo:</span>
       <select
         aria-label="Modalità demo:"
-        className="focus-ring rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-ink"
+        className="focus-ring cursor-pointer rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-honey-dark"
         value={role}
         onChange={(e) => {
           const next = e.target.value as DemoRole;

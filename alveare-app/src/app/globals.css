@@ -12,6 +12,10 @@
   --color-line: #ead9ad;
 }
 
+* {
+  scroll-behavior: smooth;
+}
+
 @theme inline {
   --color-honey: var(--color-honey);
   --color-honey-light: var(--color-honey-light);
@@ -65,4 +69,74 @@ body {
   outline: 3px solid var(--color-teal);
   outline-offset: 2px;
   border-radius: 0.5rem;
+}
+
+/* Piccola libreria di animazioni/interazioni leggere, usate in tutto il sito. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+.animate-rise-1 {
+  animation: fade-in-up 0.5s ease-out 0.08s both;
+}
+
+.animate-rise-2 {
+  animation: fade-in-up 0.5s ease-out 0.16s both;
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--color-ink) 25%, transparent);
+}
+
+.header-shadow {
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-teal);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-1,
+  .animate-rise-2 {
+    animation: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
 }
