@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useAlveareStore } from "@/lib/store";
 import { ZONES } from "@/lib/seed";
-import { HexMap, type HexCellData } from "@/components/adotta/HexMap";
+import { HexMap, HexMapLegend, type HexCellData } from "@/components/adotta/HexMap";
 import { Card, Badge } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { AdottaTabs } from "@/components/adotta/AdottaTabs";
@@ -81,6 +81,9 @@ export default function MappaAdozioniPage() {
 
       <Card className="mb-8 overflow-x-auto py-8">
         <HexMap cells={cells} selectedZoneId={selectedZoneId} onSelect={setSelectedZoneId} />
+        <div className="mt-6 border-t border-line pt-4">
+          <HexMapLegend />
+        </div>
       </Card>
 
       {selectedZone && (

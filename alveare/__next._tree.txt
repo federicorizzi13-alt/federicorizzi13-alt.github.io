@@ -1,4 +1,4 @@
-:HL["/alveare/_next/static/chunks/21dp1rku-x0h1.css","style"]
+:HL["/alveare/_next/static/chunks/1-b6d_s_qzcpa.css","style"]
 :HL["/alveare/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"p1oCXDDW2M9yuzbw8rfkz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7Tk4-1dQZGxqSeu_vcv9E","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
