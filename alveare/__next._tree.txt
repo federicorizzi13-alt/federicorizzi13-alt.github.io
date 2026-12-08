@@ -1,4 +1,4 @@
 :HL["/alveare/_next/static/chunks/02ewm3h22e39l.css","style"]
 :HL["/alveare/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"uUe1Z8kfAe6Ete_oc4_sT","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"CAONCvNJt9xitduLXSlSv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
