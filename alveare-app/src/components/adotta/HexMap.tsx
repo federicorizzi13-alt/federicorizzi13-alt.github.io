@@ -84,11 +84,20 @@ export function HexMap({
 }
 
 /**
- * Sfondo stilizzato (non una mappa geografica precisa) che richiama il
- * Po e la collina torinese, per dare contesto visivo alla griglia a
- * esagoni senza mai implicare coordinate reali delle persone (sezione 2).
+ * Sfondo in stile "mappa stradale" semplificata (non una mappa geografica
+ * precisa): basamento del terreno, reticolo di vie, un paio di viali
+ * principali, il parco del Valentino, il Po e la collina torinese. Serve
+ * solo a dare contesto visivo alla griglia a esagoni: non implica mai
+ * coordinate reali delle persone (sezione 2).
  */
 function TurinBackdrop({ width, height }: { width: number; height: number }) {
+  const LAND = "#f5edda";
+  const ROAD_CASING = "#e3d6ad";
+  const ROAD = "#fffdf5";
+  const WATER = "#bfe1ea";
+  const WATER_LINE = "#8fc3d8";
+  const GREEN = "#cfe3bf";
+
   const river =
     `M ${width * 0.98} ${height * -0.05} ` +
     `Q ${width * 0.8} ${height * 0.18}, ${width * 0.74} ${height * 0.3} ` +
@@ -102,10 +111,27 @@ function TurinBackdrop({ width, height }: { width: number; height: number }) {
     L ${width * 1.2} ${height * 1.1} L ${width * 1.2} ${height * -0.1} Z`;
 
   const trees = Array.from({ length: 10 }, (_, i) => ({
-    x: width * (0.9 + 0.14 * ((i * 37) % 10) / 10),
-    y: height * (0.05 + 0.9 * ((i * 53) % 10) / 10),
+    x: width * (0.9 + (0.14 * ((i * 37) % 10)) / 10),
+    y: height * (0.05 + (0.9 * ((i * 53) % 10)) / 10),
     r: 3 + ((i * 13) % 4),
   }));
+
+  // Reticolo stradale leggermente ruotato, come lo storico impianto
+  // ortogonale del centro di Torino: solo decorazione, spaziatura regolare.
+  const ANGLE = -9;
+  const STEP = Math.max(width, height) / 9;
+  const SPAN = Math.max(width, height) * 1.6;
+  const minorLines: string[] = [];
+  for (let x = -SPAN; x <= SPAN; x += STEP) {
+    minorLines.push(`M ${x} ${-SPAN} L ${x} ${SPAN}`);
+  }
+  for (let y = -SPAN; y <= SPAN; y += STEP) {
+    minorLines.push(`M ${-SPAN} ${y} L ${SPAN} ${y}`);
+  }
+
+  const park = `M ${width * 0.56} ${height * 0.48}
+    C ${width * 0.5} ${height * 0.44}, ${width * 0.46} ${height * 0.5}, ${width * 0.5} ${height * 0.58}
+    C ${width * 0.54} ${height * 0.66}, ${width * 0.62} ${height * 0.64}, ${width * 0.6} ${height * 0.54} Z`;
 
   return (
     <svg
@@ -115,26 +141,31 @@ function TurinBackdrop({ width, height }: { width: number; height: number }) {
       height={height}
       viewBox={`0 0 ${width} ${height}`}
     >
-      <path d={hill} fill="color-mix(in srgb, var(--color-teal) 14%, var(--color-paper))" />
+      <rect x={0} y={0} width={width} height={height} fill={LAND} />
+
+      <g transform={`rotate(${ANGLE} ${width / 2} ${height / 2})`}>
+        {minorLines.map((d, i) => (
+          <path key={i} d={d} stroke={ROAD_CASING} strokeWidth={Math.max(width, height) * 0.006} opacity={0.6} />
+        ))}
+        {minorLines.map((d, i) => (
+          <path key={`w${i}`} d={d} stroke={ROAD} strokeWidth={Math.max(width, height) * 0.003} opacity={0.9} />
+        ))}
+        {/* due viali principali, più marcati */}
+        <path d={`M ${-SPAN} ${height * 0.42} L ${SPAN} ${height * 0.42}`} stroke={ROAD_CASING} strokeWidth={Math.max(width, height) * 0.016} />
+        <path d={`M ${-SPAN} ${height * 0.42} L ${SPAN} ${height * 0.42}`} stroke={ROAD} strokeWidth={Math.max(width, height) * 0.009} />
+        <path d={`M ${width * 0.46} ${-SPAN} L ${width * 0.46} ${SPAN}`} stroke={ROAD_CASING} strokeWidth={Math.max(width, height) * 0.016} />
+        <path d={`M ${width * 0.46} ${-SPAN} L ${width * 0.46} ${SPAN}`} stroke={ROAD} strokeWidth={Math.max(width, height) * 0.009} />
+      </g>
+
+      <path d={hill} fill={GREEN} opacity={0.9} />
       {trees.map((t, i) => (
-        <circle key={i} cx={t.x} cy={t.y} r={t.r} fill="var(--color-teal)" opacity={0.18} />
+        <circle key={i} cx={t.x} cy={t.y} r={t.r} fill="#6f9a56" opacity={0.3} />
       ))}
-      <path
-        d={river}
-        fill="none"
-        stroke="var(--color-teal)"
-        strokeWidth={width * 0.05}
-        strokeLinecap="round"
-        opacity={0.22}
-      />
-      <path
-        d={river}
-        fill="none"
-        stroke="var(--color-teal)"
-        strokeWidth={width * 0.018}
-        strokeLinecap="round"
-        opacity={0.35}
-      />
+
+      <path d={river} fill="none" stroke={WATER} strokeWidth={width * 0.052} strokeLinecap="round" />
+      <path d={river} fill="none" stroke={WATER_LINE} strokeWidth={width * 0.016} strokeLinecap="round" opacity={0.6} />
+
+      <path d={park} fill={GREEN} opacity={0.85} />
     </svg>
   );
 }
