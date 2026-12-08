@@ -1,4 +1,4 @@
-:HL["/alveare/_next/static/chunks/1-b6d_s_qzcpa.css","style"]
+:HL["/alveare/_next/static/chunks/02ewm3h22e39l.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"8JbKpurHtUV41HcMpJcGr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"uUe1Z8kfAe6Ete_oc4_sT","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
